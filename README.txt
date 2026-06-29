@@ -15,16 +15,15 @@ For the admin: open admin.html and sign in
 (Change these in js/admin.js before going live.)
 
 
-DEPLOY TO FIREBASE
-------------------
-1. Install the Firebase CLI (one time):       npm install -g firebase-tools
-2. Log in:                                    firebase login
-3. Edit .firebaserc — replace YOUR-FIREBASE-PROJECT-ID
-4. Deploy:                                    firebase deploy --only hosting
+DEPLOY TO VERCEL
+----------------
+1. Install the Vercel CLI (one time):         npm install -g vercel
+2. Log in:                                    vercel login
+3. From this folder, link + deploy:           vercel --prod
 
-Or just double-click  deploy.bat  on Windows after step 1+2.
+Or just double-click  _deploy\deploy-vercel.bat  on Windows after step 1+2.
 
-Full details + checklist + security notes:    see DEPLOY.md
+Full details + checklist + security notes:    see _deploy\DEPLOY-VERCEL.md
 
 
 WHAT'S INSIDE
@@ -35,8 +34,8 @@ admin.html       Admin dashboard (sidebar: Dashboard / Hero / About / Projects /
                  SEO / Résumé / Contact info / Site settings)
 404.html         Friendly not-found page
 robots.txt       Disallows /admin from search engines
-firebase.json    Hosting config (cache headers, ignore list, redirects)
-.firebaserc      Project alias (edit this)
+vercel.json      Vercel hosting config (cache headers, redirects, security)
+.vercelignore    Files excluded from upload
 
 css/             style.css + cms-*.css (design system + admin shells)
 js/              main.js (public renderer) + admin.js (CRUD)
@@ -46,6 +45,9 @@ js/cms/          one file per CMS section:
                    contact.js, footer.js, seo.js, settings.js, dashboard.js,
                    resume.js, contactinfo.js, portfolioGrid.js
 assets/          Images, videos, logos, résumé PDF
+_deploy/         Deploy script + deploy guide (Vercel)
+                   deploy-vercel.bat   — double-click to deploy
+                   DEPLOY-VERCEL.md    — full instructions
 
 
 ARCHITECTURE
