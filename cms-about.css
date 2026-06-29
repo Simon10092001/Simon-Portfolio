@@ -1,0 +1,81 @@
+/* =========================================================
+   CMS — About admin editor
+   ========================================================= */
+
+/* Generic CMS editor shell (reused by every singleton with draft/publish) */
+.cms-editor{display:flex;flex-direction:column;gap:22px}
+.cms-editor-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cms-editor-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cms-editor-grid{
+  display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start;
+}
+@media (max-width:1000px){ .cms-editor-grid{grid-template-columns:1fr} }
+
+.cms-hint{margin:4px 0 0;font-size:.72rem;color:var(--muted)}
+.cms-opt{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-left:6px}
+.cms-add{align-self:flex-start;margin-top:6px}
+
+/* Generic CMS preview pane */
+.cms-preview{
+  position:sticky;top:24px;
+  display:flex;flex-direction:column;gap:10px;
+  padding:18px;border:1px dashed var(--line-2);border-radius:18px;
+  background:var(--bg-2);
+}
+.cms-preview-label{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.cms-preview-hint{margin:4px 0 0;font-size:.7rem;color:var(--muted)}
+
+/* About-specific: card list, drag handle */
+.about-cards-list{
+  list-style:none;margin:0;padding:0;
+  display:flex;flex-direction:column;gap:10px;
+}
+.about-card-row{
+  display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;
+  padding:12px;border-radius:12px;
+  background:var(--bg-2);border:1px solid var(--line);
+  cursor:grab;
+  transition:border-color .2s var(--ease), background .2s var(--ease);
+}
+.about-card-row:hover{border-color:var(--line-2)}
+.about-card-row.dragging{opacity:.4}
+.about-card-row.drag-over{background:var(--surface);border-color:var(--ink)}
+.about-card-handle{
+  color:var(--muted);font-size:1rem;letter-spacing:-.2em;
+  padding:8px 4px 0;cursor:grab;user-select:none;
+}
+.about-card-fields{display:flex;flex-direction:column;gap:8px;min-width:0}
+.about-card-icon{flex:0 0 130px}
+.about-card-icon select{font-family:'SF Mono', ui-monospace, Menlo, monospace;font-size:.78rem}
+.about-card-actions{display:flex;flex-direction:column;gap:4px}
+.about-card-actions .icon-btn{width:30px;height:30px}
+.about-card-actions .icon-btn .ic{width:14px;height:14px}
+.about-card-actions .icon-btn:disabled{opacity:.3;pointer-events:none}
+
+/* About-specific mini preview */
+.about-mini{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:16px;display:flex;flex-direction:column;gap:10px;
+}
+.about-mini-desc{margin:4px 0 0;font-size:.78rem;color:var(--ink-2);line-height:1.45}
+.about-mini-cards{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;
+  padding-top:8px;border-top:1px solid var(--line);
+}
+.about-mini-fact{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 8px;background:var(--bg-2);border-radius:8px;
+}
+.about-mini-fact .ic{width:14px;height:14px;color:var(--hi);flex:none}
+.about-mini-fact div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.about-mini-fact span{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.about-mini-fact b{
+  font-family:var(--serif);font-style:italic;font-weight:400;font-size:.78rem;color:var(--ink);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+
+/* Public site: optional description paragraph
+   (rendered only if About data has a description; default UI is preserved) */
+.about-desc{
+  margin:14px 0 0;font-size:1rem;line-height:1.6;color:var(--ink-2);max-width:60ch;
+}

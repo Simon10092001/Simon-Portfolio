@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<script>document.documentElement.classList.remove('no-js')</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Simon Selvam</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2317150F'/%3E%3Ctext x='50' y='70' font-family='Georgia,serif' font-size='62' font-style='italic' text-anchor='middle' fill='%23F3F0EA'%3ES%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/cms-hero.css">
+<link rel="stylesheet" href="css/cms-shell.css">
+<link rel="stylesheet" href="css/cms-about.css">
+</head>
+<body class="adm-body">
+
+<!-- ICON SPRITE -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.5 6.2A10 10 0 0 1 12 6c6.5 0 10 6 10 6a17.4 17.4 0 0 1-3.2 3.9M6.6 6.6A17 17 0 0 0 2 12s3.5 6 10 6c1.4 0 2.7-.25 3.9-.7"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M16 3 21 8 8 21H3v-5L16 3Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13M10 11v7M14 11v7"/></symbol>
+    <symbol id="i-eye2" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M10 19h4"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path d="M9 8 4 12l5 4M4 12h12"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 6-6 4 4 3-3 5 5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 11V4h7l11 11-7 7L3 11Z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13a8 8 0 1 1-10-10 7 7 0 0 0 10 10Z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 1 0-6l3-3a4 4 0 0 1 6 6l-1.5 1.5"/><path d="M14 10a4 4 0 0 1 0 6l-3 3a4 4 0 0 1-6-6l1.5-1.5"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============================================================
+     LOGIN
+     ============================================================ -->
+<section id="login" class="adm-login">
+  <div class="adm-login-card">
+    <a class="brand" href="index.html">Simon<span>.</span></a>
+    <div class="adm-eyebrow"><i>00</i>Admin · Sign in</div>
+    <h1 class="adm-title"><em>Welcome</em> back.</h1>
+
+    <form id="loginForm" class="adm-form" autocomplete="on" novalidate>
+      <label class="adm-field">
+        <span class="adm-label"><svg class="ic"><use href="#i-user"/></svg></span>
+        <input id="u" type="text" placeholder="Username" autocomplete="username" required>
+      </label>
+      <label class="adm-field">
+        <span class="adm-label"><svg class="ic"><use href="#i-lock"/></svg></span>
+        <input id="p" type="password" placeholder="Password" autocomplete="current-password" required>
+        <button type="button" class="adm-eye" id="pEye" aria-label="Show / hide password">
+          <svg class="ic ic-show"><use href="#i-eye"/></svg>
+          <svg class="ic ic-hide"><use href="#i-eye-off"/></svg>
+        </button>
+      </label>
+      <button type="submit" class="btn btn-solid adm-submit">
+        <svg class="ic"><use href="#i-arrow"/></svg><span>Sign in</span>
+      </button>
+      <p class="adm-err" id="loginErr"><svg class="ic"><use href="#i-close"/></svg><span>Incorrect credentials</span></p>
+    </form>
+
+    <a class="adm-back" href="index.html"><svg class="ic" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg><span>Back to site</span></a>
+  </div>
+</section>
+
+<!-- ============================================================
+     DASHBOARD
+     ============================================================ -->
+<main id="dash" class="adm-dash" hidden>
+
+  <!-- TOP BAR -->
+  <header class="adm-top">
+    <a class="brand" href="index.html">Simon<span>.</span></a>
+    <div class="adm-top-actions">
+      <a class="icon-btn" href="index.html" target="_blank" title="View site"><svg class="ic"><use href="#i-globe"/></svg></a>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme">
+        <svg class="ic ic-sun"><use href="#i-sun"/></svg>
+        <svg class="ic ic-moon"><use href="#i-moon"/></svg>
+      </button>
+      <button class="icon-btn" id="logoutBtn" title="Sign out"><svg class="ic"><use href="#i-logout"/></svg></button>
+    </div>
+  </header>
+
+  <!-- CMS SHELL: sidebar + content -->
+  <div class="cms-shell">
+
+    <!-- Sidebar — populated from window.CMS.registry by admin.js -->
+    <aside class="cms-sidebar" id="cmsSidebar"></aside>
+
+    <!-- Content area — one .cms-view per registered section -->
+    <div class="cms-content">
+
+      <!-- Dashboard (built-in) -->
+      <section class="cms-view" data-view="dashboard"><div data-cms-mount="dashboard"></div></section>
+
+      <!-- Hidden stats (kept in DOM so legacy admin.js code still updates them) -->
+      <div hidden>
+        <b id="statTotal">0</b><b id="statPub">0</b><b id="statTools">0</b>
+      </div>
+
+      <!-- Projects (existing) -->
+      <section class="cms-view" data-view="projects">
+        <div class="adm-toolbar">
+          <div class="adm-search">
+            <svg class="ic"><use href="#i-search"/></svg>
+            <input id="qSearch" type="search" placeholder="Search projects">
+          </div>
+          <div class="adm-filters" id="admFilters">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="branding">Branding</button>
+            <button class="chip" data-filter="print">Print</button>
+            <button class="chip" data-filter="social">Social</button>
+            <button class="chip" data-filter="motion">Motion</button>
+          </div>
+          <button class="btn btn-solid" id="addBtn"><svg class="ic"><use href="#i-plus"/></svg><span>New</span></button>
+        </div>
+        <div class="adm-grid" id="admGrid"></div>
+        <div class="adm-empty" id="admEmpty" hidden>
+          <svg class="ic"><use href="#i-image"/></svg>
+          <span>No projects yet</span>
+        </div>
+      </section>
+
+      <!-- Tools (existing) -->
+      <section class="cms-view" data-view="tools">
+        <div class="adm-toolbar">
+          <div class="adm-search">
+            <svg class="ic"><use href="#i-search"/></svg>
+            <input id="qSearchTools" type="search" placeholder="Search tools">
+          </div>
+          <div class="adm-filters" id="admToolFilters">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="mono">Monogram</button>
+            <button class="chip" data-filter="image">Image</button>
+          </div>
+          <button class="btn btn-ghost" id="resetToolsBtn" title="Restore defaults"><svg class="ic"><use href="#i-logout"/></svg><span>Reset</span></button>
+          <button class="btn btn-solid" id="addToolBtn"><svg class="ic"><use href="#i-plus"/></svg><span>New tool</span></button>
+        </div>
+        <div class="adm-grid adm-grid-tools" id="admToolGrid"></div>
+        <div class="adm-empty" id="admToolEmpty" hidden>
+          <svg class="ic"><use href="#i-image"/></svg>
+          <span>No tools yet</span>
+        </div>
+      </section>
+
+      <!-- Every CMS module mounts into one of these on first activation.
+           data-cms-mount="<type>" → registry.get(type).adminModule.mount(host) -->
+      <section class="cms-view" data-view="nav"><div data-cms-mount="nav"></div></section>
+      <section class="cms-view" data-view="hero"><div data-cms-mount="hero" id="heroAdminMount"></div></section>
+      <section class="cms-view" data-view="about"><div data-cms-mount="about"></div></section>
+      <section class="cms-view" data-view="experience"><div data-cms-mount="experience"></div></section>
+      <section class="cms-view" data-view="services"><div data-cms-mount="services"></div></section>
+      <section class="cms-view" data-view="contact"><div data-cms-mount="contact"></div></section>
+      <section class="cms-view" data-view="footer"><div data-cms-mount="footer"></div></section>
+      <section class="cms-view" data-view="portfolioGrid"><div data-cms-mount="portfolioGrid"></div></section>
+      <section class="cms-view" data-view="seo"><div data-cms-mount="seo"></div></section>
+      <section class="cms-view" data-view="resume"><div data-cms-mount="resume"></div></section>
+      <section class="cms-view" data-view="contactinfo"><div data-cms-mount="contactinfo"></div></section>
+      <section class="cms-view" data-view="settings"><div data-cms-mount="settings"></div></section>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- ============================================================
+     EDITOR MODAL
+     ============================================================ -->
+<div class="adm-modal" id="editor" aria-hidden="true">
+  <div class="adm-overlay" data-close></div>
+  <div class="adm-modal-card">
+    <header class="adm-modal-head">
+      <div class="adm-modal-title">
+        <svg class="ic"><use href="#i-edit"/></svg>
+        <span id="editorTitle">New project</span>
+      </div>
+      <button class="icon-btn" data-close aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button>
+    </header>
+
+    <form id="projForm" class="adm-form adm-form-grid" novalidate>
+      <input type="hidden" id="fId">
+
+      <label class="adm-field span-2">
+        <span class="adm-label"><svg class="ic"><use href="#i-edit"/></svg></span>
+        <input id="fTitle" type="text" placeholder="Title" required>
+      </label>
+
+      <label class="adm-field">
+        <span class="adm-label"><svg class="ic"><use href="#i-tag"/></svg></span>
+        <select id="fCat" required>
+          <option value="branding">Branding</option>
+          <option value="print">Print</option>
+          <option value="social">Social</option>
+          <option value="motion">Motion</option>
+          <option value="graphic">Graphic</option>
+        </select>
+      </label>
+
+      <label class="adm-field">
+        <span class="adm-label"><svg class="ic"><use href="#i-check"/></svg></span>
+        <select id="fStatus">
+          <option value="published">Published</option>
+          <option value="draft">Draft</option>
+        </select>
+      </label>
+
+      <label class="adm-field span-2">
+        <span class="adm-label"><svg class="ic"><use href="#i-grid"/></svg></span>
+        <select id="fSize" title="Card size in the portfolio grid">
+          <option value="medium">Medium · 1×1 (default)</option>
+          <option value="small">Small · 1×1 compact</option>
+          <option value="wide">Wide · 2×1</option>
+          <option value="tall">Tall · 1×2</option>
+          <option value="large">Large · 2×2</option>
+          <option value="featured">Featured · 2×2 with badge</option>
+        </select>
+      </label>
+
+      <label class="adm-field span-2">
+        <span class="adm-label"><svg class="ic"><use href="#i-link"/></svg></span>
+        <input id="fCover" type="text" placeholder="Cover image path · assets/...">
+      </label>
+      <p class="adm-hint span-2">
+        <svg class="ic"><use href="#i-image"/></svg>
+        <span>Recommended image width: <b>1400px</b>, flexible height. Thumbnail is auto-cropped to <b>808 × 632</b> and displayed at <b>202 × 158</b>.</span>
+      </p>
+
+      <!-- Project media — images & videos shown in the lightbox -->
+      <div class="adm-media span-2">
+        <div class="adm-media-head">
+          <div>
+            <span class="adm-media-title"><svg class="ic"><use href="#i-image"/></svg> Project media</span>
+            <span class="adm-media-sub">First item is the cover. Drag the handle to reorder.</span>
+          </div>
+          <div class="adm-media-actions">
+            <label class="btn btn-ghost adm-upload-btn">
+              <svg class="ic"><use href="#i-plus"/></svg>
+              <span>Upload</span>
+              <input type="file" id="fMediaUpload" multiple accept="image/*,video/*" hidden>
+            </label>
+            <button type="button" class="btn btn-ghost" id="fAddPath">
+              <svg class="ic"><use href="#i-link"/></svg><span>Add path</span>
+            </button>
+          </div>
+        </div>
+        <ul class="adm-media-list" id="fMediaList"></ul>
+        <p class="adm-media-empty" id="fMediaEmpty">No media yet — upload files or paste a path.</p>
+      </div>
+
+      <div class="adm-hint adm-hint-video span-2">
+        <svg class="ic"><use href="#i-eye2"/></svg>
+        <div class="adm-hint-body">
+          <span>Video formats — upload at one of these standard aspects:</span>
+          <div class="ratio-row">
+            <div class="ratio-box ratio-16x9">
+              <span class="ratio-name">Video</span>
+              <span class="ratio-num">16 : 9</span>
+            </div>
+            <div class="ratio-box ratio-9x16">
+              <span class="ratio-name">Reel</span>
+              <span class="ratio-num">9 : 16</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <label class="adm-field span-2">
+        <span class="adm-label"><svg class="ic"><use href="#i-link"/></svg></span>
+        <input id="fLink" type="url" placeholder="External link (Behance, IG…)">
+      </label>
+
+      <div class="adm-actions span-2">
+        <button type="button" class="btn btn-ghost" data-close><svg class="ic"><use href="#i-close"/></svg><span>Cancel</span></button>
+        <button type="submit" class="btn btn-solid"><svg class="ic"><use href="#i-check"/></svg><span>Save</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============================================================
+     TOOL EDITOR MODAL
+     ============================================================ -->
+<div class="adm-modal" id="toolEditor" aria-hidden="true">
+  <div class="adm-overlay" data-close></div>
+  <div class="adm-modal-card">
+    <header class="adm-modal-head">
+      <div class="adm-modal-title">
+        <svg class="ic"><use href="#i-tag"/></svg>
+        <span id="toolEditorTitle">New tool</span>
+      </div>
+      <button class="icon-btn" data-close aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button>
+    </header>
+
+    <form id="toolForm" class="adm-form adm-form-grid" novalidate>
+      <input type="hidden" id="tfId">
+
+      <!-- Live preview tile -->
+      <div class="adm-preview span-2" id="tfPreviewWrap">
+        <div class="tool" id="tfPreview" title=""></div>
+        <span class="adm-preview-hint">Preview</span>
+      </div>
+
+      <label class="adm-field span-2">
+        <span class="adm-label"><svg class="ic"><use href="#i-edit"/></svg></span>
+        <input id="tfName" type="text" placeholder="Tool name · e.g. Adobe Photoshop" required>
+      </label>
+
+      <label class="adm-field span-2">
+        <span class="adm-label"><svg class="ic"><use href="#i-tag"/></svg></span>
+        <select id="tfType">
+          <option value="mono">Monogram (Ps, Ai…)</option>
+          <option value="image">Image / SVG file</option>
+        </select>
+      </label>
+
+      <!-- MONO fields -->
+      <label class="adm-field tf-mono">
+        <span class="adm-label"><svg class="ic"><use href="#i-edit"/></svg></span>
+        <input id="tfGlyph" type="text" placeholder="Glyph · 2 letters" maxlength="3">
+      </label>
+      <label class="adm-field tf-mono">
+        <span class="adm-label"><svg class="ic"><use href="#i-tag"/></svg></span>
+        <input id="tfBg" type="text" placeholder="Background · #001E36">
+      </label>
+      <label class="adm-field tf-mono span-2">
+        <span class="adm-label"><svg class="ic"><use href="#i-tag"/></svg></span>
+        <input id="tfFg" type="text" placeholder="Glyph colour · #31A8FF">
+      </label>
+
+      <!-- IMAGE field -->
+      <label class="adm-field tf-image span-2">
+        <span class="adm-label"><svg class="ic"><use href="#i-image"/></svg></span>
+        <input id="tfImage" type="text" placeholder="Image path · assets/Tools Logos/...">
+      </label>
+      <label class="adm-field tf-image span-2">
+        <span class="adm-label"><svg class="ic"><use href="#i-image"/></svg></span>
+        <input id="tfUpload" type="file" accept="image/svg+xml,image/png,image/jpeg,image/webp">
+      </label>
+
+      <div class="adm-actions span-2">
+        <button type="button" class="btn btn-ghost" data-close><svg class="ic"><use href="#i-close"/></svg><span>Cancel</span></button>
+        <button type="submit" class="btn btn-solid"><svg class="ic"><use href="#i-check"/></svg><span>Save</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============================================================
+     CONFIRM MODAL
+     ============================================================ -->
+<div class="adm-modal" id="confirm" aria-hidden="true">
+  <div class="adm-overlay" data-close></div>
+  <div class="adm-modal-card adm-modal-sm">
+    <header class="adm-modal-head">
+      <div class="adm-modal-title">
+        <svg class="ic" style="color:#D86C6C"><use href="#i-trash"/></svg>
+        <span>Delete project</span>
+      </div>
+      <button class="icon-btn" data-close aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="adm-confirm-body">
+      <p>This action cannot be undone.</p>
+    </div>
+    <div class="adm-actions">
+      <button type="button" class="btn btn-ghost" data-close><svg class="ic"><use href="#i-close"/></svg><span>Cancel</span></button>
+      <button type="button" class="btn btn-danger" id="confirmYes"><svg class="ic"><use href="#i-trash"/></svg><span>Delete</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><svg class="ic"><use href="#i-check"/></svg><span>Saved</span></div>
+
+<!-- CMS — core (order matters: helpers → store → registry → widgets → modules) -->
+<script src="js/cms/_helpers.js"></script>
+<script src="js/cms/store.js"></script>
+<script src="js/cms/_registry.js"></script>
+<script src="js/cms/_widgets.js"></script>
+<!-- CMS — section modules. Each self-registers with the registry. -->
+<script src="js/cms/nav.js"></script>
+<script src="js/cms/hero.js"></script>
+<script src="js/cms/about.js"></script>
+<script src="js/cms/experience.js"></script>
+<script src="js/cms/services.js"></script>
+<script src="js/cms/contact.js"></script>
+<script src="js/cms/footer.js"></script>
+<script src="js/cms/seo.js"></script>
+<script src="js/cms/portfolioGrid.js"></script>
+<!-- Shared singletons — load AFTER nav/hero/contact so fanout can write to them -->
+<script src="js/cms/resume.js"></script>
+<script src="js/cms/contactinfo.js"></script>
+<script src="js/cms/settings.js"></script>
+<script src="js/cms/dashboard.js"></script>
+<!-- Admin shell — sidebar nav + lazy-mount + legacy projects/tools CRUD -->
+<script src="js/admin.js"></script>
+</body>
+</html>

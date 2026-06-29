@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found — Simon Selvam</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2317150F'/%3E%3Ctext x='50' y='70' font-family='Georgia,serif' font-size='62' font-style='italic' text-anchor='middle' fill='%23F3F0EA'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .nf{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    padding:40px clamp(20px,4vw,40px);text-align:center;
+  }
+  .nf-inner{max-width:520px;display:flex;flex-direction:column;gap:18px;align-items:center}
+  .nf-num{
+    font-family:var(--serif);font-weight:300;font-style:italic;
+    font-size:clamp(5rem,16vw,9rem);line-height:1;letter-spacing:-.04em;color:var(--ink);
+  }
+  .nf-title{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.1;letter-spacing:-.02em;color:var(--ink);
+    margin:0;
+  }
+  .nf-title em{font-style:italic;font-weight:400}
+  .nf-sub{color:var(--ink-2);font-size:.95rem;line-height:1.55;margin:0;max-width:42ch}
+  .nf-cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+</style>
+</head>
+<body>
+  <main class="nf">
+    <div class="nf-inner">
+      <span class="nf-num">404</span>
+      <h1 class="nf-title">This page is <em>missing.</em></h1>
+      <p class="nf-sub">The link is broken, the page was moved, or it never existed in the first place. No harm done — head back to the work.</p>
+      <div class="nf-cta">
+        <a class="btn btn-solid" href="/"><span>Go home</span></a>
+        <a class="btn btn-ghost" href="/#work"><span>See the work</span></a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,212 @@
+/* =========================================================
+   CMS — Hero admin editor (form + live preview).
+   Tokens (colours, type, radii) inherited from style.css.
+   Only loaded on admin.html.
+   ========================================================= */
+
+.hero-admin{
+  display:flex;flex-direction:column;gap:22px;
+}
+.hero-admin-head{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;
+}
+.hero-admin-meta{
+  display:flex;align-items:center;gap:14px;
+}
+
+/* Autosave status pill */
+.hero-save{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.74rem;letter-spacing:.04em;color:var(--muted);
+  padding:6px 12px;border-radius:999px;
+  background:var(--bg-2);border:1px solid var(--line);
+  transition:color .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease);
+}
+.hero-save[data-state="saving"]{color:var(--hi);border-color:var(--hi)}
+.hero-save[data-state="saved"]{color:#3F9D5C;border-color:rgba(63,157,92,.4)}
+.hero-save[data-state="error"]{color:#B45656;border-color:rgba(180,86,86,.4)}
+
+/* Publish toggle */
+.hero-publish{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px 6px 6px;border-radius:999px;
+  background:var(--bg-2);border:1px solid var(--line);
+  font-size:.78rem;color:var(--ink-2);
+  cursor:pointer;
+  transition:border-color .2s var(--ease);
+}
+.hero-publish input{
+  appearance:none;-webkit-appearance:none;
+  width:32px;height:18px;border-radius:999px;
+  background:var(--line-2);position:relative;cursor:pointer;
+  transition:background .2s var(--ease);
+}
+.hero-publish input::after{
+  content:"";position:absolute;left:2px;top:2px;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--bg);transition:transform .2s var(--ease);
+}
+.hero-publish input:checked{background:#3F9D5C}
+.hero-publish input:checked::after{transform:translateX(14px)}
+
+/* =========================================================
+   Layout — form on the left, live preview on the right
+   ========================================================= */
+.hero-admin-grid{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) 360px;
+  gap:24px;
+  align-items:start;
+}
+@media (max-width: 1000px){
+  .hero-admin-grid{grid-template-columns:1fr}
+}
+
+/* =========================================================
+   Form fieldsets
+   ========================================================= */
+.hero-form{padding:0;display:flex;flex-direction:column;gap:14px}
+.hero-fs{
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px 18px 18px;
+  background:var(--surface);
+  display:flex;flex-direction:column;gap:10px;
+}
+.hero-fs legend{
+  padding:0 8px;
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:.95rem;color:var(--ink);letter-spacing:-.005em;
+}
+.hero-row{
+  display:flex;gap:10px;flex-wrap:wrap;
+  align-items:center;
+}
+.hero-row > .adm-field{flex:1;min-width:140px}
+.hero-stat-row > .adm-field{min-width:0}
+
+/* Reuse .adm-field — already styled in admin.css */
+.hero-form .adm-field{margin:0}
+
+/* Inline switch toggle (Show / Open in new tab) */
+.hero-toggle{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 14px;border-radius:999px;
+  background:var(--bg-2);border:1px solid var(--line);
+  font-size:.78rem;color:var(--ink-2);
+  cursor:pointer;
+  white-space:nowrap;
+}
+.hero-toggle input{
+  appearance:none;-webkit-appearance:none;
+  width:28px;height:16px;border-radius:999px;
+  background:var(--line-2);position:relative;cursor:pointer;
+  transition:background .2s var(--ease);
+}
+.hero-toggle input::after{
+  content:"";position:absolute;left:2px;top:2px;
+  width:12px;height:12px;border-radius:50%;
+  background:var(--bg);transition:transform .2s var(--ease);
+}
+.hero-toggle input:checked{background:var(--ink)}
+.hero-toggle input:checked::after{transform:translateX(12px)}
+
+/* File input styling */
+.hero-form input[type="file"]{
+  font-size:.85rem;color:var(--muted);padding:12px 4px;
+}
+.hero-form input[type="file"]::file-selector-button{
+  background:var(--bg-2);color:var(--ink);border:1px solid var(--line);
+  padding:6px 12px;border-radius:8px;
+  font-family:var(--sans);font-size:.78rem;cursor:pointer;
+  margin-right:10px;
+  transition:background .2s var(--ease), color .2s var(--ease);
+}
+.hero-form input[type="file"]::file-selector-button:hover{
+  background:var(--ink);color:var(--bg);border-color:var(--ink);
+}
+
+/* =========================================================
+   LIVE PREVIEW (mini hero)
+   ========================================================= */
+.hero-preview{
+  position:sticky;top:24px;
+  display:flex;flex-direction:column;gap:10px;
+  padding:18px;
+  border:1px dashed var(--line-2);
+  border-radius:18px;
+  background:var(--bg-2);
+}
+.hero-preview-label{
+  font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+}
+.hero-preview-hint{
+  margin:4px 0 0;font-size:.7rem;color:var(--muted);
+}
+
+.hero-mini{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+  display:flex;flex-direction:column;gap:10px;
+  transition:opacity .2s var(--ease);
+}
+.hero-mini.is-unpublished{opacity:.55}
+
+.hero-mini-status{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:999px;
+  background:var(--bg-2);border:1px solid var(--line);
+  font-size:.66rem;letter-spacing:.04em;color:var(--ink-2);
+  width:max-content;
+}
+.hero-mini-row{
+  display:grid;grid-template-columns:1fr 88px;gap:14px;align-items:start;
+}
+.hero-mini-text{display:flex;flex-direction:column;gap:6px}
+.hero-mini-name{
+  margin:0;font-family:var(--serif);font-weight:300;
+  font-size:1.5rem;line-height:1;letter-spacing:-.025em;
+  color:var(--ink);
+}
+.hero-mini-name em{font-style:italic;font-weight:400}
+.hero-mini-role{
+  margin:0;font-size:.74rem;color:var(--ink-2);
+}
+.hero-mini-actions{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.hero-mini-btn{
+  font-size:.66rem;padding:5px 10px;border-radius:999px;
+  border:1px solid var(--line-2);
+}
+.hero-mini-btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero-mini-btn.ghost{background:transparent;color:var(--ink)}
+.hero-mini-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+  margin-top:8px;padding-top:8px;border-top:1px solid var(--line);
+}
+.hero-mini-stats div{display:flex;flex-direction:column;gap:1px}
+.hero-mini-stats b{
+  font-family:var(--serif);font-weight:400;font-size:1rem;line-height:1;
+  color:var(--ink);
+}
+.hero-mini-stats span{font-size:.58rem;color:var(--muted);letter-spacing:.04em}
+
+.hero-mini-portrait{
+  width:88px;height:110px;border-radius:10px;
+  background:var(--bg-2);
+  background-size:cover;background-position:center;
+  border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-style:italic;font-size:2rem;color:var(--hi);
+}
+.hero-mini-portrait.is-empty{font-style:italic}
+
+.hero-mini-flag{
+  display:inline-flex;align-items:center;
+  font-size:.66rem;letter-spacing:.06em;color:#B45656;
+  padding:4px 10px;border-radius:999px;
+  background:rgba(180,86,86,.08);border:1px solid rgba(180,86,86,.25);
+  width:max-content;
+}
